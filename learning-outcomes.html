@@ -19,18 +19,40 @@ const months=["जुलाई","अगस्त","सितंबर","अक�
 const $=id=>document.getElementById(id);months.forEach(m=>$("month").add(new Option(m,m)));subjects.forEach(s=>$("subject").add(new Option(s,s)));
 let students=[],marks={},outcomes=[],activeKey="";
 function key(){return $("cls").value+"_"+$("month").value+"_"+$("subject").value}
+const monthFocus={"जुलाई":"नई इकाई/पाठ की समझ और आधारभूत कौशल","अगस्त":"पाठ-अध्ययन, शब्दावली तथा अभ्यास","सितंबर":"अर्धवार्षिक तैयारी, पुनरावृत्ति और अनुप्रयोग","अक्टूबर":"नई अवधारणाएँ, विश्लेषण और गतिविधि-आधारित अभ्यास","नवंबर":"पाठ/अवधारणा की व्याख्या और कौशल प्रयोग","दिसंबर":"समेकित अभ्यास, लेखन/समस्या समाधान और परियोजना","जनवरी":"उच्चतर अनुप्रयोग, तर्क और अभिव्यक्ति","फरवरी":"वार्षिक पुनरावृत्ति, समेकन और मूल्यांकन"};
+function defaultOutcomes(cls,month,sub){
+ const f=monthFocus[month]||"पाठ-अध्ययन और कौशल अभ्यास";
+ const tier=cls==="6"?"सरल उदाहरणों और निर्देशित अभ्यास के साथ":cls==="7"?"उदाहरण, तुलना और स्वतंत्र अभ्यास के साथ":"विस्तृत उदाहरण, तर्क और स्वतंत्र अनुप्रयोग के साथ";
+ const bank={
+ "हिंदी":[ "पाठ/कविता/गद्य को स्पष्ट उच्चारण के साथ पढ़कर मुख्य भाव, घटनाएँ और संदेश पहचानता/पहचानती है।","शब्दार्थ, व्याकरण और पाठ के आधार पर मौखिक या लिखित उत्तर तथा छोटा अनुच्छेद प्रस्तुत करता/करती है।"],
+ "English":[ "Reads the selected text aloud with appropriate pronunciation and identifies its main idea, details and vocabulary.","Uses the month's vocabulary and grammar in simple sentences, answers comprehension questions and writes a short response."],
+ "गणित":[ "महीने की गणितीय अवधारणा को उदाहरण, चित्र, संख्या/माप या मॉडल की सहायता से समझाता/समझाती है।","सम्बंधित गणितीय प्रश्नों को उचित रणनीति से हल कर समाधान की जाँच और व्याख्या करता/करती है।"],
+ "संस्कृत":[ "पाठ/शब्द/वाक्यांशों का सही उच्चारण कर अर्थ अथवा भाव पहचानता/पहचानती है।","सीखी शब्दावली, सरल व्याकरण और वाक्य संरचना का प्रयोग करके प्रश्नों के उत्तर या वाक्य बनाता/बनाती है।"],
+ "विज्ञान":[ "अवलोकन, गतिविधि या उदाहरण के आधार पर वैज्ञानिक अवधारणा/प्रक्रिया समझकर उसका वर्णन करता/करती है।","प्रश्न पूछता/पूछती है, प्रमाण/अवलोकन दर्ज करता/करती है और सीखी अवधारणा को दैनिक जीवन से जोड़ता/जोड़ती है।"],
+ "सामाजिक विज्ञान":[ "पाठ, मानचित्र, चित्र, स्रोत या स्थानीय उदाहरण से मुख्य तथ्य/अवधारणा पहचानकर समझाता/समझाती है।","कारण-परिणाम, तुलना, समय/स्थान अथवा नागरिक/सामाजिक संदर्भ पर विचार कर उत्तर प्रस्तुत करता/करती है."]
+ };
+ const extra={
+ "हिंदी":cls==="6"?"पठन के बाद 3–5 वाक्यों में सार या अनुभव लिखता/लिखती है।":cls==="7"?"पाठ के विचारों की तुलना कर 5–7 वाक्यों में सार/मत लिखता/लिखती है।":"पाठ के विचारों का विश्लेषण कर उदाहरण सहित सार, संवाद या अनुच्छेद लिखता/लिखती है।",
+ "English":cls==="6"?"Writes 3–5 connected sentences using learnt words.":"Writes a short paragraph or dialogue with connected ideas and correct basic grammar.",
+ "गणित":cls==="6"?"गणितीय शब्दों और प्रतीकों का सही प्रयोग कर समाधान बताता/बताती है।":cls==="7"?"दो रणनीतियों/उदाहरणों की तुलना कर उपयुक्त तरीका चुनता/चुनती है।":"समस्या के लिए तर्कपूर्ण रणनीति चुनता/चुनती है और परिणाम का औचित्य बताता/बताती है।",
+ "संस्कृत":"शब्दों/वाक्यों को पढ़कर सरल संवाद या लिखित अभ्यास में प्रयोग करता/करती है।",
+ "विज्ञान":"सीखने की जाँच हेतु छोटा निष्कर्ष, चित्र, मॉडल या मौखिक प्रस्तुति देता/देती है।",
+ "सामाजिक विज्ञान":"सीखी जानकारी को स्थानीय/वर्तमान जीवन से जोड़कर एक उदाहरण या छोटा निष्कर्ष देता/देती है."
+ };
+ return [f+" के दौरान "+tier+" "+bank[sub][0],bank[sub][1],extra[sub]].map(x=>x+" (मासिक प्रारूप—विद्यालय की वास्तविक पाठ-वितरण योजना के अनुसार संपादन योग्य)");
+}
 function setMsg(t){$("msg").textContent=t}
 function safe(t){return String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 $("loginBtn").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);$("loginMsg").textContent="Login सफल";}catch(e){$("loginMsg").textContent="Login असफल: "+e.message}};
 auth.onAuthStateChanged(async user=>{if(user&&user.uid===ADMIN_UID){ $("loginPanel").classList.add("hidden");$("app").classList.remove("hidden");await loadStudents();}else if(user){await auth.signOut();$("loginMsg").textContent="इस सुविधा के लिए अधिकृत Admin UID आवश्यक है।"}});
 async function loadStudents(){try{const snap=await db.collection("students").orderBy("className").get();students=snap.docs.map(d=>({id:d.id,...d.data()}));setMsg("विद्यार्थी सूची प्राप्त: "+students.length+" • कक्षा चयन कर लोड करें।");}catch(e){setMsg("विद्यार्थी सूची नहीं मिली: "+e.message+" • Firestore Rules जाँचें।");}}
 async function loadData(){activeKey=key();const classStudents=students.filter(s=>String(s.className)===$("cls").value).sort((a,b)=>String(a.rollNo||"").localeCompare(String(b.rollNo||""),undefined,{numeric:true})||String(a.name||"").localeCompare(String(b.name||"")));if(!classStudents.length){setMsg("इस कक्षा के विद्यार्थी नहीं मिले।");return;}
-try{const [os,rs]=await Promise.all([db.collection("learning_outcomes_config").doc(activeKey).get(),db.collection("learning_outcomes_records").doc(activeKey).get()]);outcomes=os.exists?(os.data().outcomes||[]):[];marks=rs.exists?(rs.data().marks||{}):{};$("outcomeText").value=outcomes.join("\n");render(classStudents);setMsg("लोड हो गया • "+classStudents.length+" विद्यार्थी • "+outcomes.length+" Outcomes");}catch(e){setMsg("डेटा लोड नहीं हुआ: "+e.message);}}
+try{const [os,rs]=await Promise.all([db.collection("learning_outcomes_config").doc(activeKey).get(),db.collection("learning_outcomes_records").doc(activeKey).get()]);outcomes=os.exists?(os.data().outcomes||[]):defaultOutcomes($("cls").value,$("month").value,$("subject").value);marks=rs.exists?(rs.data().marks||{}):{};$("outcomeText").value=outcomes.join("\n");render(classStudents);setMsg("लोड हो गया • "+classStudents.length+" विद्यार्थी • "+outcomes.length+" Outcomes"+(os.exists?"":" • प्रारूप LO स्वतः भरे (संपादन योग्य)"));}catch(e){setMsg("डेटा लोड नहीं हुआ: "+e.message);}}
 function render(list){const n=outcomes.length; $("reportTitle").textContent="कक्षा "+$("cls").value+"वीं • "+$("month").value+" • "+$("subject").value+" • विद्यार्थी विकास सूचकांक"; $("printHeader").innerHTML="<b>शासकीय उच्चतर माध्यमिक विद्यालय जी-जामगाँव (बालक माध्य.)</b><br>विद्यार्थी विकास सूचकांक • सत्र 2026–27 • कक्षा "+$("cls").value+" • माह "+safe($("month").value)+" • विषय "+safe($("subject").value)+"<br><div style='text-align:left'>"+outcomes.map((o,i)=>"LO"+(i+1)+": "+safe(o)).join("<br>")+"</div>";
 const matrix=$("matrix");matrix.innerHTML="";if(!n){matrix.innerHTML='<p class="muted">पहले Outcomes दर्ज करके Save करें।</p>';return;}
 const head=document.createElement("div");head.className="student-row head";head.style.setProperty("--n",n);head.innerHTML="<div>विद्यार्थी</div>"+outcomes.map((o,i)=>"<div>LO"+(i+1)+"</div>").join("");matrix.appendChild(head);
 list.forEach((s,i)=>{const row=document.createElement("div");row.className="student-row";row.style.setProperty("--n",n);row.innerHTML="<div>"+(i+1)+". "+safe(s.name)+"</div>";outcomes.forEach((o,j)=>{const val=(marks[s.id]||{})[j]||"";const cell=document.createElement("div");cell.className="choice";["Yes","No"].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.className=(val===v?(v==="Yes"?"y":"n"):"");b.onclick=()=>{marks[s.id]??={};marks[s.id][j]=v;cell.querySelectorAll("button").forEach(x=>x.className="");b.className=v==="Yes"?"y":"n";};cell.appendChild(b)});row.appendChild(cell);});matrix.appendChild(row);});}
-$("loadBtn").onclick=loadData;$("cls").onchange=()=>{};$("month").onchange=()=>{};$("subject").onchange=()=>{};
+$("loadBtn").onclick=loadData;$("cls").onchange=()=>{if(auth.currentUser)loadData();};$("month").onchange=()=>{if(auth.currentUser)loadData();};$("subject").onchange=()=>{if(auth.currentUser)loadData();};
 $("saveOutcomes").onclick=async()=>{outcomes=$("outcomeText").value.split("\n").map(x=>x.trim()).filter(Boolean);try{await db.collection("learning_outcomes_config").doc(key()).set({className:$("cls").value,month:$("month").value,subject:$("subject").value,outcomes,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid});activeKey=key();setMsg("Outcomes सुरक्षित। अब विद्यार्थी सूची लोड करें।");}catch(e){setMsg("Outcomes Save असफल: "+e.message);}};
 $("saveBtn").onclick=async()=>{if(!outcomes.length){setMsg("पहले Outcomes दर्ज करें।");return;}try{await db.collection("learning_outcomes_records").doc(key()).set({className:$("cls").value,month:$("month").value,subject:$("subject").value,marks,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid});setMsg("विद्यार्थियों के Yes/No रिकॉर्ड सुरक्षित हो गए।");}catch(e){setMsg("Save असफल: "+e.message);}};
 async function printAllSix(){
@@ -42,7 +64,7 @@ async function printAllSix(){
     const k=cl+"_"+mo+"_"+sub;
     const os=await db.collection("learning_outcomes_config").doc(k).get();
     const rs=await db.collection("learning_outcomes_records").doc(k).get();
-    const oo=os.exists?(os.data().outcomes||[]):[], mm=rs.exists?(rs.data().marks||{}):{};
+    const oo=os.exists?(os.data().outcomes||[]):defaultOutcomes(cl,mo,sub), mm=rs.exists?(rs.data().marks||{}):{};
     const section=document.createElement("section");section.style.margin="4px 0";section.style.border="1px solid #555";section.style.padding="3px";
     if(!oo.length){section.innerHTML="<b>"+safe(sub)+"</b> — Outcomes अभी सेट नहीं किए गए";container.appendChild(section);continue;}
     let table="<div style='font-weight:bold'>"+safe(sub)+"</div><table style='border-collapse:collapse;width:100%;font-size:8pt'><thead><tr><th style='border:1px solid #444'>विद्यार्थी</th>"+oo.map((o,i)=>"<th style='border:1px solid #444'>LO"+(i+1)+"<br>"+safe(o)+"</th>").join("")+"</tr></thead><tbody>";
