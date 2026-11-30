@@ -203,6 +203,16 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Learning Outcomes Tracker: admin-only student outcome configurations and records.
+    match /learning_outcomes_config/{configId} {
+      allow read, create, update, delete: if request.auth != null
+        && request.auth.uid == 'Y79AJ2xs8mTjaWepHml1lA74fj83';
+    }
+    match /learning_outcomes_records/{recordId} {
+      allow read, create, update, delete: if request.auth != null
+        && request.auth.uid == 'Y79AJ2xs8mTjaWepHml1lA74fj83';
+    }
+
     // Live gallery: public read, admin-only photo management
     match /school_gallery/{photoId} {
       allow read: if true;
