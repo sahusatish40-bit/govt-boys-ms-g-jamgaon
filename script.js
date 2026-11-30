@@ -99,12 +99,12 @@ async function startSchoolWebsite() {
 
   try {
     if (adminBox) {
-      adminBox.innerHTML = "<p>Firebase लोड हो रहा है…</p>";
+      adminBox.innerHTML = "<p id=\"adminStartupStatus\">Admin प्रारंभ: Firebase SDK जाँच…</p>";
     }
 
     // Firebase SDKs are already loaded synchronously from index.html.
     // Avoid loading duplicate scripts which can race or hang on mobile.
-    if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
+    const startupStatus = document.getElementById("adminStartupStatus");\n    if(startupStatus) startupStatus.textContent = "Admin प्रारंभ: Firebase SDK उपलब्धता जाँच…";\n    if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
       const missing = [];
       if (!window.firebase || !firebase.initializeApp) missing.push("firebase-app");
       if (!window.firebase || !firebase.auth) missing.push("firebase-auth");
