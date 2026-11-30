@@ -1,4 +1,6 @@
 // School Sathi: Admin, Notices, Students and Exams
+window.__schoolSathiScriptStarted=true;
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyAGPlqFFNCmQIj9ROjF9Ujj4C9a8Z5f9cQ",
