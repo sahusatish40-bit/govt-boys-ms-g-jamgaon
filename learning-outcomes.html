@@ -43,7 +43,7 @@ function defaultOutcomes(cls,month,sub){
  return [f+" के दौरान "+tier+" "+bank[sub][0],bank[sub][1],extra[sub]].map(x=>x+" (मासिक प्रारूप—विद्यालय की वास्तविक पाठ-वितरण योजना के अनुसार संपादन योग्य)");
 }
 function listForCurrentClass(){return students.filter(s=>String(s.className)===$("cls").value).sort((a,b)=>String(a.rollNo||"").localeCompare(String(b.rollNo||""),undefined,{numeric:true})||String(a.name||"").localeCompare(String(b.name||"")));}
-function updateProgress(list){const vals=Object.values(marks).flatMap(x=>Object.values(x||{}));const yes=vals.filter(x=>x==="Yes").length,no=vals.filter(x=>x==="No").length; $("progressSummary").textContent="कुल विद्यार्थी: "+list.length+" • दर्ज Yes: "+yes+" • No: "+no+" • अभी खाली: "+Math.max(0,list.length*outcomes.length-yes-no);}
+function updateProgress(list){const ids=list.map(s=>s.id),vals=ids.flatMap(id=>Object.values(marks[id]||{})).filter(v=>v==="Yes"||v==="No");const yes=vals.filter(x=>x==="Yes").length,no=vals.filter(x=>x==="No").length; $("progressSummary").textContent="कुल विद्यार्थी: "+list.length+" • दर्ज Yes: "+yes+" • No: "+no+" • अभी खाली: "+Math.max(0,list.length*outcomes.length-yes-no);}
 function setMsg(t){$("msg").textContent=t}
 function safe(t){return String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 $("loginBtn").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);$("loginMsg").textContent="Login सफल";}catch(e){$("loginMsg").textContent="Login असफल: "+e.message}};
