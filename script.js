@@ -96,7 +96,7 @@ async function loadFirebaseResilient(name) {
 async function startSchoolWebsite() {
   const adminBox = document.querySelector(".adminbox");
   const noticeList = document.getElementById("noticeList");
-
+  window.__schoolSathiAdminStage = "function-start";
   try {
     if (adminBox) {
       adminBox.innerHTML = "<p id=\"adminStartupStatus\">Admin प्रारंभ: Firebase SDK जाँच…</p>";
@@ -106,6 +106,7 @@ async function startSchoolWebsite() {
     // Avoid loading duplicate scripts which can race or hang on mobile.
     const startupStatus = document.getElementById("adminStartupStatus");
     if(startupStatus) startupStatus.textContent = "Admin प्रारंभ: Firebase SDK उपलब्धता जाँच…";
+    window.__schoolSathiAdminStage = "sdk-check";
     if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
       const missing = [];
       if (!window.firebase || !firebase.initializeApp) missing.push("firebase-app");
@@ -117,12 +118,14 @@ async function startSchoolWebsite() {
       throw Error("Firebase SDK उपलब्ध नहीं है। Internet/CDN connection जाँचें।");
     }
 
+    window.__schoolSathiAdminStage = "firebase-init";
     if (!firebase.apps.length) {
       firebase.initializeApp(firebaseConfig);
     }
-// XLSX library loading deferred so it cannot block the public gallery.
+    window.__schoolSathiAdminStage = "auth-firestore";
     const auth = firebase.auth();
     const db = firebase.firestore();
+    window.__schoolSathiAdminStage = "admin-render";
     // Firestore-based public activity photo gallery (no Firebase Storage)
     const galleryBox=document.getElementById("liveGallery");
     const galleryFilters=document.getElementById("liveGalleryFilters");
@@ -3122,7 +3125,7 @@ if (stopCreativityAdmin) { stopCreativityAdmin(); stopCreativityAdmin = null; }
 
   } catch (e) {
     console.error("School Website Error:", e);
-    const message = "Firebase/वेबसाइट शुरू नहीं हो पाई: " + (e.message || "अज्ञात त्रुटि");
+    const message = "चरण: " + (window.__schoolSathiAdminStage || "unknown") + " — Firebase/वेबसाइट शुरू नहीं हो पाई: " + (e.message || "अज्ञात त्रुटि");
     if (adminBox) {
       adminBox.innerHTML = "<div style='padding:14px;border:1px solid #f2b8b5;border-radius:12px;color:#b42318'><strong>Admin Panel शुरू नहीं हुआ</strong><p>" + message + "</p><button type='button' id='adminStartupRetry' style='padding:10px 16px;border-radius:8px'>↻ दोबारा प्रयास करें</button><button type='button' id='adminStartupReload' style='padding:10px 16px;border-radius:8px;margin-left:8px'>पेज Reload</button></div>";
       document.getElementById("adminStartupRetry")?.addEventListener("click",()=>{adminBox.innerHTML="<p>Firebase फिर से लोड हो रहा है…</p>";startSchoolWebsite();});
