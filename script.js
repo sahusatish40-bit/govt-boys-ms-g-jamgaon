@@ -69,15 +69,18 @@ function loadFirebase(url) {
       url.includes("firebase-firestore-compat") ? !!window.firebase?.firestore : false;
     if (ready()) return resolve();
     let s = [...document.scripts].find(x => x.src && x.src.split("?")[0] === url);
-    if (s && s.dataset.firebaseLoaded === "1" && !ready()) s = null;
-    if (!s) { s = document.createElement("script"); s.src = url; s.async = true; s.dataset.firebaseDynamic = "1"; document.head.appendChild(s); }
+    if (s && !s.dataset.firebaseLoaded && !s.dataset.firebaseDynamic) s = null;
+    if (s && s.dataset.firebaseDynamic === "1" && !ready()) s = null;
+    if (!s) { s = document.createElement("script"); s.src = url; s.async = true; s.dataset.firebaseDynamic = "1"; }
     let settled = false, check=null, timer=null;
-    const cleanup=()=>{if(check)clearInterval(check);if(timer)clearTimeout(timer);};
+    const cleanup=()=>{if(check)clearInterval(check);if(timer)clearTimeout(timer);s.removeEventListener("load",finish);s.removeEventListener("error",fail);};
     const finish = () => { if (!settled && ready()) {settled=true;cleanup();s.dataset.firebaseLoaded="1";resolve();} };
+    const fail = () => {if(!settled){settled=true;cleanup();reject(Error("SDK script load failed: "+url));}};
     s.addEventListener("load", finish);
-    s.addEventListener("error", () => {if(!settled){settled=true;cleanup();reject(Error("Firebase SDK load failed: "+url));}}, {once:true});
-    check=setInterval(finish,250);
-    timer=setTimeout(()=>{if(!settled){settled=true;cleanup();reject(Error("Firebase SDK timeout: "+url));}},12000);
+    s.addEventListener("error", fail);
+    check=setInterval(finish,200);
+    timer=setTimeout(()=>{if(!settled){settled=true;cleanup();reject(Error("SDK timeout: "+url));}},10000);
+    if(!s.isConnected) document.head.appendChild(s);
     finish();
   });
 }
