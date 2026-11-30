@@ -3105,9 +3105,12 @@ if (stopCreativityAdmin) { stopCreativityAdmin(); stopCreativityAdmin = null; }
 
   } catch (e) {
     console.error("School Website Error:", e);
-
-    const message = "विद्यालय डेटा लोड नहीं हो पाया: " + (e.message || "अज्ञात त्रुटि");
-    if (adminBox) adminBox.innerHTML = "<p style='color:red'>" + message + "</p>";
+    const message = "Firebase/वेबसाइट शुरू नहीं हो पाई: " + (e.message || "अज्ञात त्रुटि");
+    if (adminBox) {
+      adminBox.innerHTML = "<div style='padding:14px;border:1px solid #f2b8b5;border-radius:12px;color:#b42318'><strong>Admin Panel शुरू नहीं हुआ</strong><p>" + message + "</p><button type='button' id='adminStartupRetry' style='padding:10px 16px;border-radius:8px'>↻ दोबारा प्रयास करें</button><button type='button' id='adminStartupReload' style='padding:10px 16px;border-radius:8px;margin-left:8px'>पेज Reload</button></div>";
+      document.getElementById("adminStartupRetry")?.addEventListener("click",()=>{adminBox.innerHTML="<p>Firebase फिर से लोड हो रहा है…</p>";startSchoolWebsite();});
+      document.getElementById("adminStartupReload")?.addEventListener("click",()=>location.reload());
+    }
     const teacherBox = document.getElementById("publicTeacherList");
     const noticeBox = document.getElementById("noticeList");
     const galleryBox = document.getElementById("liveGallery");
