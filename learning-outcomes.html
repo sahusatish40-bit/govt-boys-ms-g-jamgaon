@@ -17,7 +17,7 @@ const ADMIN_UID="Y79AJ2xs8mTjaWepHml1lA74fj83";
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
 const months=["जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर","जनवरी","फरवरी"],subjects=["हिंदी","English","गणित","संस्कृत","विज्ञान","सामाजिक विज्ञान"];
 const $=id=>document.getElementById(id);months.forEach(m=>$("month").add(new Option(m,m)));subjects.forEach(s=>$("subject").add(new Option(s,s)));
-let students=[],marks={},outcomes=[],activeKey="";
+let students=[],marks={},outcomes=[],activeKey="";\n// Offline editable month-subject planning bank; placeholders remain clearly marked until verified chapter distribution is entered.\nconst planningBank={};
 function key(){return $("cls").value+"_"+$("month").value+"_"+$("subject").value}function localRead(k){try{return JSON.parse(localStorage.getItem("LOTracker_"+k)||"{}")}catch{return {}}}function localWrite(k,d){try{localStorage.setItem("LOTracker_"+k,JSON.stringify(d));return true}catch{return false}}
 const monthFocus={"जुलाई":"नई इकाई/पाठ की समझ और आधारभूत कौशल","अगस्त":"पाठ-अध्ययन, शब्दावली तथा अभ्यास","सितंबर":"अर्धवार्षिक तैयारी, पुनरावृत्ति और अनुप्रयोग","अक्टूबर":"नई अवधारणाएँ, विश्लेषण और गतिविधि-आधारित अभ्यास","नवंबर":"पाठ/अवधारणा की व्याख्या और कौशल प्रयोग","दिसंबर":"समेकित अभ्यास, लेखन/समस्या समाधान और परियोजना","जनवरी":"उच्चतर अनुप्रयोग, तर्क और अभिव्यक्ति","फरवरी":"वार्षिक पुनरावृत्ति, समेकन और मूल्यांकन"};
 function defaultOutcomes(cls,month,sub){
