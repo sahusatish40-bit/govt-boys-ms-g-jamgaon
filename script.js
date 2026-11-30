@@ -104,7 +104,9 @@ async function startSchoolWebsite() {
 
     // Firebase SDKs are already loaded synchronously from index.html.
     // Avoid loading duplicate scripts which can race or hang on mobile.
-    const startupStatus = document.getElementById("adminStartupStatus");\n    if(startupStatus) startupStatus.textContent = "Admin प्रारंभ: Firebase SDK उपलब्धता जाँच…";\n    if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
+    const startupStatus = document.getElementById("adminStartupStatus");
+    if(startupStatus) startupStatus.textContent = "Admin प्रारंभ: Firebase SDK उपलब्धता जाँच…";
+    if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
       const missing = [];
       if (!window.firebase || !firebase.initializeApp) missing.push("firebase-app");
       if (!window.firebase || !firebase.auth) missing.push("firebase-auth");
@@ -879,7 +881,8 @@ async function loadAdminGallery() {
       remove.textContent = "🗑️ Delete";
       remove.type = "button";
       remove.onclick = async () => {
-        if (!confirm("क्या यह फोटो हटानी है?\n" + file.name)) return;
+        if (!confirm("क्या यह फोटो हटानी है?
+" + file.name)) return;
 
         try {
           await navigator.clipboard.writeText(file.name);
@@ -2110,8 +2113,11 @@ el("confirmExcelImport").onclick = async () => {
 
   const ok = confirm(
     "क्या आप " + excelStudentData.length +
-    " विद्यार्थियों का डेटा Firebase में सेव करना चाहते हैं?\n\n" +
-    "सार्वजनिक जानकारी और निजी जानकारी अलग-अलग सेव होगी।\n" +
+    " विद्यार्थियों का डेटा Firebase में सेव करना चाहते हैं?
+
+" +
+    "सार्वजनिक जानकारी और निजी जानकारी अलग-अलग सेव होगी।
+" +
     "आधार नंबर केवल मुख्य Admin के निजी रिकॉर्ड में सेव होगा।"
   );
 
@@ -2383,7 +2389,8 @@ el("saveTeacher").onclick = async () => {
     // विषय और पूर्णांक पढ़ना
     function parseSubjects() {
       return el("examSubjects").value
-        .split("\n")
+        .split("
+")
         .map(x => x.trim())
         .filter(Boolean)
         .map(line => {
