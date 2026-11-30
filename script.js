@@ -3165,5 +3165,15 @@ async function loadAutoGallery() {
     }
   },12000);
 })();
+// Admin startup watchdog to prevent endless Firebase loading state.
+(function adminStartupWatch(){
+ const box=document.querySelector(".adminbox");
+ if(!box)return;
+ setTimeout(()=>{
+   if(/Firebase लोड हो रहा है|Firebase एडमिन पैनल लोड हो रहा है/.test(box.textContent||"")){
+     box.innerHTML="<div style='padding:12px;color:#b42318;font-weight:bold'>Admin Startup अटक गया: Firebase SDK/कनेक्शन शुरू नहीं हुआ। कृपया Internet और Firebase Configuration जाँचें।</div>";
+   }
+ },15000);
+})();
 loadAutoGallery();
 startSchoolWebsite();
