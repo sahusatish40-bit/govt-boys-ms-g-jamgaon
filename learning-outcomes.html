@@ -17,7 +17,8 @@ const ADMIN_UID="Y79AJ2xs8mTjaWepHml1lA74fj83";
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
 const months=["जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर","जनवरी","फरवरी"],subjects=["हिंदी","English","गणित","संस्कृत","विज्ञान","सामाजिक विज्ञान"];
 const $=id=>document.getElementById(id);months.forEach(m=>$("month").add(new Option(m,m)));subjects.forEach(s=>$("subject").add(new Option(s,s)));
-let students=[],marks={},outcomes=[],activeKey="";\n
+let students=[],marks={},outcomes=[],activeKey="";
+
 function key(){return $("cls").value+"_"+$("month").value+"_"+$("subject").value}function localRead(k){try{return JSON.parse(localStorage.getItem("LOTracker_"+k)||"{}")}catch{return {}}}function localWrite(k,d){try{localStorage.setItem("LOTracker_"+k,JSON.stringify(d));return true}catch{return false}}
 const monthFocus={"जुलाई":"नई इकाई/पाठ की समझ और आधारभूत कौशल","अगस्त":"पाठ-अध्ययन, शब्दावली तथा अभ्यास","सितंबर":"अर्धवार्षिक तैयारी, पुनरावृत्ति और अनुप्रयोग","अक्टूबर":"नई अवधारणाएँ, विश्लेषण और गतिविधि-आधारित अभ्यास","नवंबर":"पाठ/अवधारणा की व्याख्या और कौशल प्रयोग","दिसंबर":"समेकित अभ्यास, लेखन/समस्या समाधान और परियोजना","जनवरी":"उच्चतर अनुप्रयोग, तर्क और अभिव्यक्ति","फरवरी":"वार्षिक पुनरावृत्ति, समेकन और मूल्यांकन"};
 function defaultOutcomes(cls,month,sub){
@@ -41,7 +42,8 @@ function defaultOutcomes(cls,month,sub){
  };
  return [f+" के दौरान "+tier+" "+bank[sub][0],bank[sub][1],extra[sub]].map(x=>x+" (मासिक प्रारूप—विद्यालय की वास्तविक पाठ-वितरण योजना के अनुसार संपादन योग्य)");
 }
-function listForCurrentClass(){return students.filter(s=>String(s.className)===$("cls").value).sort((a,b)=>String(a.rollNo||"").localeCompare(String(b.rollNo||""),undefined,{numeric:true})||String(a.name||"").localeCompare(String(b.name||"")));}\nfunction updateProgress(list){const vals=Object.values(marks).flatMap(x=>Object.values(x||{}));const yes=vals.filter(x=>x==="Yes").length,no=vals.filter(x=>x==="No").length; $("progressSummary").textContent="कुल विद्यार्थी: "+list.length+" • दर्ज Yes: "+yes+" • No: "+no+" • अभी खाली: "+Math.max(0,list.length*outcomes.length-yes-no);}\nfunction setMsg(t){$("msg").textContent=t}
+function listForCurrentClass(){return students.filter(s=>String(s.className)===$("cls").value).sort((a,b)=>String(a.rollNo||"").localeCompare(String(b.rollNo||""),undefined,{numeric:true})||String(a.name||"").localeCompare(String(b.name||"")));}\nfunction updateProgress(list){const vals=Object.values(marks).flatMap(x=>Object.values(x||{}));const yes=vals.filter(x=>x==="Yes").length,no=vals.filter(x=>x==="No").length; $("progressSummary").textContent="कुल विद्यार्थी: "+list.length+" • दर्ज Yes: "+yes+" • No: "+no+" • अभी खाली: "+Math.max(0,list.length*outcomes.length-yes-no);}
+function setMsg(t){$("msg").textContent=t}
 function safe(t){return String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 $("loginBtn").onclick=async()=>{try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);$("loginMsg").textContent="Login सफल";}catch(e){$("loginMsg").textContent="Login असफल: "+e.message}};
 auth.onAuthStateChanged(async user=>{if(user&&user.uid===ADMIN_UID){ $("loginPanel").classList.add("hidden");$("app").classList.remove("hidden");await loadStudents();}else if(user){await auth.signOut();$("loginMsg").textContent="इस सुविधा के लिए अधिकृत Admin UID आवश्यक है।"}});
