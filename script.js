@@ -82,6 +82,14 @@ function loadFirebase(url) {
   });
 }
 
+async function loadFirebaseResilient(name) {
+  const version = "10.14.1";
+  const primary = "https://www.gstatic.com/firebasejs/" + version + "/" + name + "-compat.js";
+  const fallback = "https://cdn.jsdelivr.net/npm/firebase@" + version + "/" + name + "-compat.js";
+  try { await loadFirebase(primary); }
+  catch (firstError) { console.warn("Firebase primary CDN failed; trying fallback CDN", firstError); await loadFirebase(fallback); }
+}
+
 async function startSchoolWebsite() {
   const adminBox = document.querySelector(".adminbox");
   const noticeList = document.getElementById("noticeList");
@@ -91,17 +99,11 @@ async function startSchoolWebsite() {
       adminBox.innerHTML = "<p>Firebase लोड हो रहा है…</p>";
     }
 
-    await loadFirebase(
-      "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"
-    );
+    await loadFirebaseResilient("firebase-app");
 
-    await loadFirebase(
-      "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"
-    );
+    await loadFirebaseResilient("firebase-auth");
 
-    await loadFirebase(
-      "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"
-    );
+    await loadFirebaseResilient("firebase-firestore");
 
     if (!firebase.apps.length) {
       firebase.initializeApp(firebaseConfig);
