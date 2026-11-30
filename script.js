@@ -102,11 +102,18 @@ async function startSchoolWebsite() {
       adminBox.innerHTML = "<p>Firebase लोड हो रहा है…</p>";
     }
 
-    await loadFirebaseResilient("firebase-app");
-
-    await loadFirebaseResilient("firebase-auth");
-
-    await loadFirebaseResilient("firebase-firestore");
+    // Firebase SDKs are already loaded synchronously from index.html.
+    // Avoid loading duplicate scripts which can race or hang on mobile.
+    if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
+      const missing = [];
+      if (!window.firebase || !firebase.initializeApp) missing.push("firebase-app");
+      if (!window.firebase || !firebase.auth) missing.push("firebase-auth");
+      if (!window.firebase || !firebase.firestore) missing.push("firebase-firestore");
+      for (const sdk of missing) await loadFirebaseResilient(sdk);
+    }
+    if (!window.firebase || !firebase.initializeApp || !firebase.auth || !firebase.firestore) {
+      throw Error("Firebase SDK उपलब्ध नहीं है। Internet/CDN connection जाँचें।");
+    }
 
     if (!firebase.apps.length) {
       firebase.initializeApp(firebaseConfig);
