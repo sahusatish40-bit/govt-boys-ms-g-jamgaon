@@ -1110,7 +1110,10 @@ const studentSearch = el("studentSearch");
       share.type = "button";
       share.textContent = "WhatsApp शेयर";
       share.onclick = () => {
-        const message = "🎂 जन्मदिन की हार्दिक शुभकामनाएँ!\\n" + person.name + "\\n" + (person.role || "") + (person.detail ? " • " + person.detail : "") + "\\nशासकीय उच्चतर माध्यमिक विद्यालय जी-जामगाँव (बालक माध्य.)";
+        const message = "🎂 जन्मदिन की हार्दिक शुभकामनाएँ!
+" + person.name + "
+" + (person.role || "") + (person.detail ? " • " + person.detail : "") + "
+शासकीय उच्चतर माध्यमिक विद्यालय जी-जामगाँव (बालक माध्य.)";
         window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener");
       };
       const print = document.createElement("button");
