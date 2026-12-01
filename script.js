@@ -2384,8 +2384,7 @@ el("saveTeacher").onclick = async () => {
     // विषय और पूर्णांक पढ़ना
     function parseSubjects() {
       return el("examSubjects").value
-        .split("
-")
+        .split("\\n")
         .map(x => x.trim())
         .filter(Boolean)
         .map(line => {
