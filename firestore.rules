@@ -1,9 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /students/{studentId} {
-      allow read, create, update, delete: if request.auth != null && request.auth.uid == 'Y79AJ2xs8mTjaWepHml1lA74fj83';
-    }
+    match /students/{studentId} { allow read: if request.auth != null && request.auth.token.firebase.sign_in_provider == "anonymous"; allow create, update, delete: if request.auth != null && request.auth.uid == "Y79AJ2xs8mTjaWepHml1lA74fj83"; }
 
     // Student private/public records: only the designated admin can access.
     match /students_private/{studentId} {
@@ -204,14 +202,7 @@ service cloud.firestore {
     }
 
     // Learning Outcomes Tracker: admin-only student outcome configurations and records.
-    match /learning_outcomes_config/{configId} {
-      allow read, create, update, delete: if request.auth != null
-        && request.auth.uid == 'Y79AJ2xs8mTjaWepHml1lA74fj83';
-    }
-    match /learning_outcomes_records/{recordId} {
-      allow read, create, update, delete: if request.auth != null
-        && request.auth.uid == 'Y79AJ2xs8mTjaWepHml1lA74fj83';
-    }
+    match /learning_outcomes_config/{configId} { allow read, create, update, delete: if request.auth != null && request.auth.token.firebase.sign_in_provider == "anonymous"; } match /learning_outcomes_records/{recordId} { allow read, create, update, delete: if request.auth != null && request.auth.token.firebase.sign_in_provider == "anonymous"; }
 
     // Live gallery: public read, admin-only photo management
     match /school_gallery/{photoId} {
