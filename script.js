@@ -151,7 +151,6 @@ async function startSchoolWebsite() {
             const autoBox=document.getElementById("autoGallery");
             if(autoBox){const copy=card.cloneNode(true);copy.querySelectorAll("button").forEach(b=>b.remove());autoBox.appendChild(copy);}
           });
-          const autoBox=document.getElementById("autoGallery");
           if(autoBox&&!autoBox.children.length)autoBox.textContent="इस Album में अभी फोटो नहीं हैं।";
           if(!galleryBox.children.length)galleryBox.textContent="इस Album में अभी फोटो नहीं हैं।";
         }catch(renderError){console.error("Gallery render error",renderError);galleryBox.textContent="Gallery दिखाने में समस्या हुई: "+renderError.message;}
