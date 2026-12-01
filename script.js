@@ -883,8 +883,7 @@ async function loadAdminGallery() {
       remove.textContent = "🗑️ Delete";
       remove.type = "button";
       remove.onclick = async () => {
-        if (!confirm("क्या यह फोटो हटानी है?
-" + file.name)) return;
+        if (!confirm("क्या यह फोटो हटानी है?\n" + file.name)) return;
 
         try {
           await navigator.clipboard.writeText(file.name);
