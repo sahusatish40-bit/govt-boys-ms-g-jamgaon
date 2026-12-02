@@ -29,9 +29,9 @@ function localUsedChapters(){
 }
 function populateChapterCatalog(){
  const k=$("cls").value+"_"+$("subject").value,items=chapterCatalog[k]||[],sel=$("chapterSelect"),current=selectedChapters.length?selectedChapters:(localRead(key()).chapters||((localRead(key()).chapter||"").split("||").filter(Boolean))),used=localUsedChapters();
- sel.innerHTML=items.map(x=>{const prior=used.has(x)&&!current.includes(x);return "<option value=\\""+safe(x)+"\\" "+(prior?"disabled":"")+">"+safe(x)+(prior?" (पहले माह में चयनित)":"")+"</option>";}).join("");
+ sel.innerHTML=items.map(x=>{const prior=used.has(x)&&!current.includes(x);return "<option value=\""+safe(x)+"\" "+(prior?"disabled":"")+">"+safe(x)+(prior?" (पहले माह में चयनित)":"")+"</option>";}).join("");
  Array.from(sel.options).forEach(o=>o.selected=current.includes(o.value));
- $("chapterCatalog").innerHTML=items.map(x=>"<option value=\\""+safe(x)+"\\"></option>").join("");
+ $("chapterCatalog").innerHTML=items.map(x=>"<option value=\""+safe(x)+"\"></option>").join("");
  $("chapterCatalogNote").textContent=items.length?"एक या अधिक पाठ चुनें। पहले के महीनों में चयनित पाठ बंद रहेंगे; कस्टम पाठ नीचे लिखकर जोड़ें।":"इस कक्षा/विषय की सूची नहीं है; नीचे पाठ का नाम लिखें।";
 }
 function getSelectedChapters(){
