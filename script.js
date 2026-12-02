@@ -1604,16 +1604,52 @@ async function loadDailyAttendance() {
   const className = attendanceClassInput.value;
   const date = attendanceDateInput.value;
   if (!date) return show(attendanceMessage, "तारीख चुनें।");
-  const classStudents = students.filter(student => String(student.className) === className);
-  if (!classStudents.length) {
-    attendanceRoster = [];
-    renderAttendanceRoster();
-    return show(attendanceMessage, "इस कक्षा की विद्यार्थी सूची उपलब्ध नहीं है।");
-  }
-  show(attendanceMessage, "उपस्थिति रिकॉर्ड लोड हो रहा है...");
+  show(attendanceMessage, "विद्यार्थी सूची और उपस्थिति रिकॉर्ड लोड हो रहे हैं...");
   attendanceRosterBox.textContent = "लोड हो रहा है...";
   attendanceSaveButton.disabled = true;
   try {
+    // Student records may be in the secured split collection after the student-data migration.
+    // Read the public roster first, then merge legacy records without duplicating IDs.
+    const [publicResult, legacyResult] = await Promise.allSettled([
+      db.collection("students_public").get(),
+      db.collection("students").get()
+    ]);
+    const rosterById = new Map();
+    if (publicResult.status === "fulfilled") {
+      publicResult.value.docs.forEach(doc => {
+        const data = doc.data() || {};
+        rosterById.set(doc.id, { id: doc.id, ...data });
+      });
+    }
+    if (legacyResult.status === "fulfilled") {
+      legacyResult.value.docs.forEach(doc => {
+        if (!rosterById.has(doc.id)) {
+          rosterById.set(doc.id, { id: doc.id, ...doc.data() });
+        }
+      });
+    }
+    // Keep compatibility with the already-loaded legacy roster if a collection read is unavailable.
+    if (!rosterById.size) {
+      students.forEach(student => rosterById.set(student.id, student));
+    }
+    const normalizeClass = value => {
+      const match = String(value ?? "").match(/[678]/);
+      return match ? match[0] : "";
+    };
+    const classStudents = [...rosterById.values()]
+      .filter(student => normalizeClass(student.className) === className && student.name)
+      .sort((a, b) =>
+        String(a.rollNo || "").localeCompare(String(b.rollNo || ""), undefined, { numeric: true }) ||
+        String(a.name || "").localeCompare(String(b.name || ""), "hi")
+      );
+    if (!classStudents.length) {
+      attendanceRoster = [];
+      renderAttendanceRoster();
+      const readError = publicResult.status === "rejected" && legacyResult.status === "rejected"
+        ? " Firebase अनुमति/कनेक्शन जाँचें: " + (publicResult.reason?.message || legacyResult.reason?.message || "")
+        : "";
+      return show(attendanceMessage, "कक्षा " + className + " की विद्यार्थी सूची नहीं मिली। विद्यार्थी प्रबंधन में सूची जाँचें।" + readError);
+    }
     const snap = await db.collection("attendance").doc(attendanceDocId(className, date)).get();
     const saved = snap.exists ? (snap.data().records || {}) : {};
     attendanceRoster = classStudents.map(student => ({
