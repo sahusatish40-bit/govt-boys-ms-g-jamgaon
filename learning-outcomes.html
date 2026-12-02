@@ -35,7 +35,7 @@ function populateChapterCatalog(){
  const k=$("cls").value+"_"+$("subject").value,items=chapterCatalog[k]||[],current=selectedChapters.length?selectedChapters:(localRead(key()).chapters||String(localRead(key()).chapter||"").split("||").filter(Boolean)),used=localUsedChapters(),box=$("chapterOptions");
  box.innerHTML=items.map(x=>{const prior=used.has(x)&&!current.includes(x),checked=current.includes(x);return "<label class='chapter-option "+(prior?"disabled":"")+"'><input type='checkbox' value='"+safe(x)+"' "+(checked?"checked ":"")+(prior?"disabled ":"")+"><span>"+safe(x)+(prior?" (पहले माह में चयनित)":"")+"</span></label>";}).join("");
  box.querySelectorAll("input[type=checkbox]").forEach(el=>el.addEventListener("change",()=>{selectedChapters=Array.from(box.querySelectorAll("input:checked")).map(x=>x.value);updateChapterSelectionCount();}));
- $("chapterCatalog").innerHTML=items.map(x=>"<option value=\\""+safe(x)+"\\"></option>").join("");
+ $("chapterCatalog").innerHTML=items.map(x=>`<option value="${safe(x)}"></option>`).join("");
  $("chapterCatalogNote").textContent=items.length?"एक या अधिक पाठों के सामने टिक लगाएँ। पहले के महीनों में चयनित पाठ लॉक रहेंगे।":"इस कक्षा/विषय की सूची नहीं है; नीचे पाठ का नाम लिखें।";
  updateChapterSelectionCount();
 }
