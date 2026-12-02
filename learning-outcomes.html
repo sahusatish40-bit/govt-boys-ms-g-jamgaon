@@ -31,12 +31,26 @@ function updateChapterSelectionCount(){
  const n=$("chapterOptions").querySelectorAll("input[type=checkbox]:checked").length;
  $("chapterSelectionCount").textContent="चयनित पाठ: "+n;
 }
+const class6EnglishUnits=[
+ {unit:"Unit 1: Fables and Folk Tales",lessons:["A Bottle of Dew","The Raven and the Fox","Rama to the Rescue"]},
+ {unit:"Unit 2: Friendship",lessons:["The Unlikely Best Friends","A Friend’s Prayer","The Chair"]},
+ {unit:"Unit 3: Nurturing Nature",lessons:["Neem Baba","What a Bird Thought","Spices that Heal Us"]},
+ {unit:"Unit 4: Sports and Wellness",lessons:["Change of Heart","The Winner","Yoga—A Way of Life"]},
+ {unit:"Unit 5: Culture and Tradition",lessons:["Hamara Bharat—Incredible India!","The Kites","Ila Sachani: Embroidering Dreams with her Feet","National War Memorial"]}
+];
 function populateChapterCatalog(){
  const k=$("cls").value+"_"+$("subject").value,items=chapterCatalog[k]||[],current=selectedChapters.length?selectedChapters:(localRead(key()).chapters||String(localRead(key()).chapter||"").split("||").filter(Boolean)),used=localUsedChapters(),box=$("chapterOptions");
- box.innerHTML=items.map(x=>{const prior=used.has(x)&&!current.includes(x),checked=current.includes(x);return "<label class='chapter-option "+(prior?"disabled":"")+"'><input type='checkbox' value='"+safe(x)+"' "+(checked?"checked ":"")+(prior?"disabled ":"")+"><span>"+safe(x)+(prior?" (पहले माह में चयनित)":"")+"</span></label>";}).join("");
+ if(k==="6_English"){
+  box.innerHTML=class6EnglishUnits.map(group=>"<div class='chapter-unit'><div class='chapter-unit-title'>"+safe(group.unit)+"</div>"+group.lessons.map(x=>{const prior=used.has(x)&&!current.includes(x),checked=current.includes(x);return "<label class='chapter-option "+(prior?"disabled":"")+"'><input type='checkbox' value='"+safe(x)+"' "+(checked?"checked ":"")+(prior?"disabled ":"")+"><span>"+safe(x)+(prior?" (पहले माह में चयनित)":"")+"</span></label>";}).join("")+"</div>").join("");
+  $("chapterOptions").querySelectorAll(".chapter-unit").forEach(g=>{g.style.cssText="border:1px solid #cbd9e2;border-radius:10px;padding:10px;background:#f8fbfd";});
+  $("chapterOptions").querySelectorAll(".chapter-unit-title").forEach(t=>{t.style.cssText="font-weight:800;color:#14543f;background:#e6f4ec;padding:8px 10px;border-radius:7px;margin-bottom:7px";});
+  $("chapterOptions").style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:8px 0";
+ }else{
+  box.innerHTML=items.map(x=>{const prior=used.has(x)&&!current.includes(x),checked=current.includes(x);return "<label class='chapter-option "+(prior?"disabled":"")+"'><input type='checkbox' value='"+safe(x)+"' "+(checked?"checked ":"")+(prior?"disabled ":"")+"><span>"+safe(x)+(prior?" (पहले माह में चयनित)":"")+"</span></label>";}).join("");
+ }
  box.querySelectorAll("input[type=checkbox]").forEach(el=>el.addEventListener("change",()=>{selectedChapters=Array.from(box.querySelectorAll("input:checked")).map(x=>x.value);updateChapterSelectionCount();}));
- $("chapterCatalog").innerHTML=items.map(x=>`<option value="${safe(x)}"></option>`).join("");
- $("chapterCatalogNote").textContent=items.length?"एक या अधिक पाठों के सामने टिक लगाएँ। पहले के महीनों में चयनित पाठ लॉक रहेंगे।":"इस कक्षा/विषय की सूची नहीं है; नीचे पाठ का नाम लिखें।";
+ $("chapterCatalog").innerHTML=items.map(x=>'<option value="'+safe(x)+'"></option>').join("");
+ $("chapterCatalogNote").textContent=k==="6_English"?"Poorvi के 5 Unit के अंदर सभी 16 पाठ अलग-अलग दिए गए हैं। जिस पाठ को पढ़ाया है, उसके सामने टिक लगाएँ।":items.length?"एक या अधिक पाठों के सामने टिक लगाएँ। पहले के महीनों में चयनित पाठ लॉक रहेंगे।":"इस कक्षा/विषय की सूची नहीं है; नीचे पाठ का नाम लिखें।";
  updateChapterSelectionCount();
 }
 function getSelectedChapters(){
