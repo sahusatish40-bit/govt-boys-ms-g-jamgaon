@@ -161,7 +161,7 @@
             <b>समग्र ग्रेड:</b> ${overallGrade}
           </div>
 
-          <div style="margin-top:18px;padding:12px;border:1px solid #cbd5e1;border-radius:8px">
+          <div class="comparison-section" style="margin-top:18px;padding:12px;border:1px solid #cbd5e1;border-radius:8px">
             <h3 style="margin:0 0 10px;color:#174a80;font-size:16px">परीक्षा-वार प्रगति तुलना</h3>
             <p style="font-size:11px;margin:0 0 10px;color:#475569">विद्यार्थी के उपलब्ध परीक्षा रिकॉर्ड के आधार पर</p>
             <div style="overflow-x:auto">
@@ -271,7 +271,7 @@ window.printStudentMarksheet = function () {
     .report-card [style*="margin-top:65px"]{margin-top:18px!important}
     .report-card [style*="margin:16px 0"]{margin:5px 0!important;line-height:1.45!important}
     .report-card [style*="margin-top:18px"]{margin-top:5px!important;padding:5px!important;line-height:1.4!important}
-    .report-card>div[style*="border:1px solid"]{display:none!important}
+    .report-card .comparison-section{display:none!important}
     .report-card p{margin:4px 0!important}
   </style></head><body>${clone.outerHTML}</body></html>`);
   win.onload = doPrint;
