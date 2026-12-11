@@ -12,6 +12,9 @@
     ],
     "October 2026": [
       {c:6,p:73.47,n:10},{c:7,p:59.45,n:13},{c:8,p:70.00,n:11}
+    ],
+    "Half Yearly Exam December 2026": [
+      {c:8,p:70.27,n:11}
     ]
   };
 
@@ -29,6 +32,7 @@
           <option>August 2026</option>
           <option>Quarterly September 2026</option>
           <option>October 2026</option>
+          <option>Half Yearly Exam December 2026</option>
         </select>
         <button type="button" id="findStudentResult" style="padding:12px 18px;margin:8px 0">परिणाम देखें</button>
         <div id="personalResultOutput"></div>
@@ -40,7 +44,7 @@
         </select>
         <div id="aggregateTable"></div>
         <hr style="margin:25px 0">
-        <h3>चारों परीक्षाओं की तुलनात्मक प्रगति</h3>
+        <h3>पाँच परीक्षाओं की तुलनात्मक प्रगति</h3>
         <p style="font-size:13px">कक्षा-वार औसत प्रतिशत</p>
         <div id="progressChart"></div>
         <p style="font-size:13px;margin-top:12px">
