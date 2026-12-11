@@ -84,6 +84,19 @@
         personalOutput.innerHTML = '<p>इस परीक्षा का परिणाम उपलब्ध नहीं है।</p>';
         return;
       }
+      if (marks.every(item => item.status === "Absent")) {
+        personalOutput.innerHTML = `
+          <div class="report-card" style="background:#fff;color:#172554;border:4px double #234f78;padding:20px;margin:15px 0;text-align:center;font-family:Arial,sans-serif">
+            <h2>शासकीय उच्चतर माध्यमिक विद्यालय</h2>
+            <h2>जी- जामगाँव (बालक माध्य.)</h2>
+            <p>वि.ख. कुरुद, जिला धमतरी (छ.ग.)</p>
+            <h3>विद्यार्थी परीक्षा स्थिति</h3>
+            <p style="text-align:left"><b>विद्यार्थी का नाम:</b> ${student.name}<br><b>कक्षा:</b> ${student.class}वीं &nbsp; <b>रोल नंबर:</b> ${student.roll}<br><b>परीक्षा:</b> ${exam}</p>
+            <div style="margin:24px 0;padding:18px;border:2px solid #b91c1c;color:#b91c1c;font-size:24px;font-weight:bold">अनुपस्थित (ABSENT)</div>
+            <p>इस परीक्षा में विद्यार्थी अनुपस्थित था।</p>
+          </div>`;
+        return;
+      }
       const obtained = marks.reduce((s, x) => s + (Number(x.total) || 0), 0);
       const maximum = marks.reduce((s, x) => s + (Number(x.theoryMax)||0) + (Number(x.practicalMax)||0), 0);
       const percent = maximum ? (obtained / maximum * 100).toFixed(2) : "—";
