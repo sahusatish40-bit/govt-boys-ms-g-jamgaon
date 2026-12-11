@@ -245,7 +245,7 @@ window.printStudentMarksheet = function () {
   const card = document.querySelector("#personalResultOutput .report-card");
   if (!card) { alert("पहले विद्यार्थी की अंकसूची खोलें।"); return; }
   const clone = card.cloneNode(true);
-  clone.querySelectorAll("button,.no-print").forEach(el => el.remove());
+  clone.querySelectorAll("button,.no-print,.comparison-section").forEach(el => el.remove());
   const win = window.open("", "_blank");
   if (!win) { alert("प्रिंट विंडो नहीं खुल सकी। कृपया इस साइट के लिए pop-up अनुमति दें।"); return; }
   let printed = false;
