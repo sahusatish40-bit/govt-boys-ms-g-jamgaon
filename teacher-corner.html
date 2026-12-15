@@ -39,6 +39,31 @@
 <div id="ctetResult" class="hidden"></div>
 </section>
 
+<section class="panel" id="environmentSection">
+  <h2>🌿 Environment (पर्यावरण) MCQ अभ्यास</h2>
+  <p class="muted">कक्षा 3 से 5 · 100 बहुविकल्पीय प्रश्न · प्रत्येक प्रश्न 1 अंक · तुरंत परिणाम और सही उत्तर</p>
+  <div class="item">
+    <label for="envGrade">कक्षा स्तर चुनें</label>
+    <select id="envGrade" class="input">
+      <option value="all">सभी कक्षाएँ (3 से 5) · 100 प्रश्न</option>
+      <option value="कक्षा 3">कक्षा 3 · 34 प्रश्न</option>
+      <option value="कक्षा 4">कक्षा 4 · 33 प्रश्न</option>
+      <option value="कक्षा 5">कक्षा 5 · 33 प्रश्न</option>
+    </select>
+    <p id="envCount" class="muted">100 प्रश्न · 100 अंक</p>
+    <p id="envStatus" class="status" aria-live="polite">प्रश्न बैंक लोड हो रहा है…</p>
+    <button type="button" id="envStart" disabled>Environment टेस्ट शुरू करें</button>
+  </div>
+  <div id="envExam" class="hidden">
+    <div class="row"><strong id="envProgress">प्रश्न 1</strong><strong id="envAnswered">हल किए: 0</strong></div>
+    <div id="envQuestion" class="item"></div>
+    <div class="row"><button type="button" class="secondary" id="envPrev">पिछला</button><button type="button" id="envNext">अगला</button></div>
+    <div id="envNav" class="row"></div>
+    <button type="button" class="danger" id="envSubmit">टेस्ट जमा करें और परिणाम देखें</button>
+  </div>
+  <div id="envResult" class="hidden"></div>
+</section>
+
 <section class="panel" id="ctetHistory">
   <h2>📊 आपके पिछले Mock Test परिणाम</h2>
   <p class="muted">आपके निजी प्रयास यहाँ दिखाई देंगे। दूसरे शिक्षकों के परिणाम आपको नहीं दिखेंगे।</p>
@@ -51,5 +76,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="ctet-question-bank.js?v=13"></script>
 <script src="ctet-mock-test.js?v=18"></script>
+<script src="environment-mcq.js?v=1"></script>
 </body>
 </html>
